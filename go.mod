@@ -324,3 +324,7 @@ require (
 	modernc.org/token v1.0.1 // indirect
 	rsc.io/binaryregexp v0.2.0 // indirect
 )
+
+// lib/pq v1.12.x leaves a connection stuck in "query in progress" after a non-fatal error from Pgpool: https://github.com/lib/pq/issues/1320
+// Remove once a release includes https://github.com/lib/pq/pull/1329
+replace github.com/lib/pq => github.com/lib/pq v1.11.2

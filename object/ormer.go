@@ -22,6 +22,7 @@ import (
 	"regexp"
 	"runtime"
 	"strings"
+	"time"
 
 	"github.com/beego/beego/v2/server/web"
 	"github.com/casdoor/casdoor/conf"
@@ -291,6 +292,10 @@ func (a *Ormer) open() error {
 	}
 
 	if a.driverName == "postgres" {
+		// Pgpool closes connections idle past client_idle_limit (60s in ACE) with a non-fatal error, which
+		// lib/pq v1.12.x leaves stuck in "query in progress" forever: https://github.com/lib/pq/issues/1320
+		engine.DB().SetConnMaxIdleTime(30 * time.Second)
+
 		err = setPostgresSchema(engine, dataSourceName)
 		if err != nil {
 			return err
